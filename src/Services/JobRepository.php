@@ -567,6 +567,23 @@ final class JobRepository {
     }
 
     /**
+     * All enabled jobs that have a cronjob:run-once trigger (i.e. they are
+     * pending a one-time execution). The tick runs these and removes the
+     * trigger after the run (regardless of success or failure).
+     *
+     * @return list<object>
+     */
+    public static function runOncePendingJobs(): array {
+        return DB::table('cj_job as j')
+            ->join('cj_job_trigger as t', 'j.id', '=', 't.job_id')
+            ->where('j.enabled', 1)
+            ->where('t.trigger_type', 'event')
+            ->where('t.event_name', 'cronjob:run-once')
+            ->select('j.*')
+            ->get()->all();
+    }
+
+    /**
      * Remove the cronjob:run-once event trigger for a job. Returns the
      * number of rows deleted (0 or 1).
      */

@@ -232,6 +232,24 @@ final class TickCommand extends Command {
                     $failures += $result['ok'] ? 0 : 1;
                 }
 
+                // Run-once: enabled jobs with a cronjob:run-once trigger execute
+                // exactly once (the trigger is removed after the run, regardless
+                // of success or failure). No event push needed – the tick detects
+                // them directly.
+                $run_once_jobs = JobRepository::runOncePendingJobs();
+                foreach ($run_once_jobs as $job) {
+                    if (!self::moduleIsAvailable($job->name, $module_status)) {
+                        $output->writeln(sprintf('job %s: skipped (source module not available)', $job->name));
+                        continue;
+                    }
+                    $output->writeln('job ' . $job->name . ':');
+                    $result = $this->runOneJob($job, 'run-once', $input, $output);
+                    $failures += $result['ok'] ? 0 : 1;
+                    if (!$dry_run) {
+                        self::cleanupRunOnce($job);
+                    }
+                }
+
                 $failures += $this->drainEvents($input, $output, $module_status);
             }
 
@@ -379,6 +397,15 @@ final class TickCommand extends Command {
 
             $event_count++;
             $name    = (string) $event->event_name;
+
+            // Reserved trigger name – handled by the run-once scan, not the event drain.
+            if ($name === 'cronjob:run-once') {
+                if (!$dry_run) {
+                    EventQueue::markHandled((int) $event->id, 0);
+                }
+                continue;
+            }
+
             $payload = EventQueue::decodePayload($event);
             $matched = JobRepository::jobsForEvent($name);
 
@@ -408,11 +435,6 @@ final class TickCommand extends Command {
                     EventQueue::recordRun((int) $event->id, $result['run_id']);
                 }
                 $failures += $result['ok'] ? 0 : 1;
-
-                // Post-run hook: cleanup after a run-once event.
-                if ($name === 'cronjob:run-once' && !$dry_run) {
-                    self::cleanupRunOnce($job);
-                }
             }
 
             if (!$dry_run) {
