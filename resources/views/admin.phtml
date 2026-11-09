@@ -27,6 +27,7 @@ use Schwendinger\Webtrees\Module\Cronjob\Services\CronjobService;
  * @var array<string, array{command_type: string, source: string, description: string, params: list<array<string, mixed>>}> $command_catalog
  * @var array<int, list<array{type: string, cron: string, event: string}>> $triggers_by_job
  * @var array<int, list<string>> $orphaned_triggers
+ * @var array<string, bool> $module_status
  */
 
 $last_tick_age = CronjobService::lastTickAge();
@@ -163,6 +164,27 @@ $admin_url = route(ClassName::get(ClassName::MODULE), ['module' => $module->name
                             </span>
                         </div>
                     <?php endif; ?>
+                    <?php
+                    $module_status = $module_status ?? [];
+                    $ms_colon = strpos((string) $job->name, ':');
+                    if ($ms_colon !== false && $module_status !== []):
+                        $ms_module = '_' . substr((string) $job->name, 0, $ms_colon) . '_';
+                        if (!array_key_exists($ms_module, $module_status)):
+                    ?>
+                        <div>
+                            <span class="badge bg-danger"
+                                  title="<?= e(I18N::translate('The source module was removed. This job was auto-disabled and will not run.')) ?>">
+                                <?= I18N::translate('module removed') ?>
+                            </span>
+                        </div>
+                    <?php elseif (!$module_status[$ms_module]): ?>
+                        <div>
+                            <span class="badge bg-warning text-dark"
+                                  title="<?= e(I18N::translate('The source module is currently disabled. This job will be skipped on the next tick.')) ?>">
+                                <?= I18N::translate('module disabled') ?>
+                            </span>
+                        </div>
+                    <?php endif; endif; ?>
                 </td>
                 <td>
                     <?php

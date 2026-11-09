@@ -243,6 +243,7 @@ class CronjobModule extends AbstractModule
             'command_catalog' => CommandCatalogService::listCatalog(),
             'triggers_by_job' => $triggers_by_job,
             'orphaned_triggers' => $orphaned_triggers,
+            'module_status'   => CronjobUtils::moduleStatusMap(),
         ]);
     }
 

@@ -47,6 +47,8 @@ use function is_string;
 use function json_encode;
 use function microtime;
 use function sprintf;
+use function strpos;
+use function substr;
 use function touch;
 use function trim;
 
@@ -182,6 +184,20 @@ final class TickCommand extends Command {
                     $output->writeln('<error>schedule self-heal failed: ' . $exception->getMessage() . '</error>');
                     CronjobModule::log()->error($exception->getMessage(), 'SelfHeal');
                 }
+
+                // Module guard: cache module statuses for the run loop.
+                $module_status = $this->cacheModuleStatuses();
+
+                // Self-heal: auto-disable jobs whose source module was removed.
+                try {
+                    $disabled = self::disableOrphanedJobs($module_status, $now);
+                    if ($disabled > 0) {
+                        $output->writeln("auto-disabled {$disabled} job(s) from removed module(s)");
+                    }
+                } catch (Throwable $exception) {
+                    $output->writeln('<error>orphaned-job self-heal failed: ' . $exception->getMessage() . '</error>');
+                    CronjobModule::log()->error($exception->getMessage(), 'OrphanedJobs');
+                }
             }
 
             $failures = 0;
@@ -198,18 +214,25 @@ final class TickCommand extends Command {
                 $result = $this->runOneJob($job, 'manual', $input, $output);
                 $failures += $result['ok'] ? 0 : 1;
             } else {
+                // Module status cache (empty if dry-run – guard is a no-op then).
+                $module_status = $dry_run ? [] : $this->cacheModuleStatuses();
+
                 // Scheduled tick: due time-based jobs, then the event queue.
                 $jobs = JobRepository::dueJobs($now);
                 if ($jobs === []) {
                     $output->writeln('no time-based jobs due');
                 }
                 foreach ($jobs as $job) {
+                    if (!self::moduleIsAvailable($job->name, $module_status)) {
+                        $output->writeln(sprintf('job %s: skipped (source module not available)', $job->name));
+                        continue;
+                    }
                     $output->writeln('job ' . $job->name . ':');
                     $result = $this->runOneJob($job, 'schedule', $input, $output);
                     $failures += $result['ok'] ? 0 : 1;
                 }
 
-                $failures += $this->drainEvents($input, $output);
+                $failures += $this->drainEvents($input, $output, $module_status);
             }
 
             if (!$dry_run) {
@@ -339,7 +362,7 @@ final class TickCommand extends Command {
      *
      * @return int number of failed runs
      */
-    private function drainEvents(InputInterface $input, OutputInterface $output): int {
+    private function drainEvents(InputInterface $input, OutputInterface $output, array $module_status = []): int {
         $dry_run  = (bool) $input->getOption('dry-run');
         $verbose  = $output->isVerbose();
         $failures = 0;
@@ -368,6 +391,9 @@ final class TickCommand extends Command {
 
             $run_id = 0;
             foreach ($matched as $job) {
+                if (!self::moduleIsAvailable($job->name, $module_status)) {
+                    continue;
+                }
                 $fired_count++;
                 if ($verbose) {
                     $output->writeln('  job ' . $job->name . ':');
@@ -382,6 +408,11 @@ final class TickCommand extends Command {
                     EventQueue::recordRun((int) $event->id, $result['run_id']);
                 }
                 $failures += $result['ok'] ? 0 : 1;
+
+                // Post-run hook: cleanup after a run-once event.
+                if ($name === 'cronjob:run-once' && !$dry_run) {
+                    self::cleanupRunOnce($job);
+                }
             }
 
             if (!$dry_run) {
@@ -397,5 +428,71 @@ final class TickCommand extends Command {
         }
 
         return $failures;
+    }
+
+    /**
+     * Post-run cleanup for the cronjob:run-once event: remove the run-once
+     * trigger, and disable the job if no other triggers remain.
+     */
+    private static function cleanupRunOnce(object $job): void {
+        $job_id  = (int) $job->id;
+        $removed = JobRepository::removeRunOnceTrigger($job_id);
+        if ($removed === 0) {
+            return;
+        }
+        $remaining = JobRepository::countTriggers($job_id);
+        if ($remaining === 0) {
+            JobRepository::disableJob($job_id, JobRepository::now());
+            CronjobModule::log()->debug(
+                "Job {$job->name}: run-once trigger removed, job disabled (no triggers left)",
+                'RunOnce'
+            );
+        } else {
+            CronjobModule::log()->debug(
+                "Job {$job->name}: run-once trigger removed ({$remaining} trigger(s) remain)",
+                'RunOnce'
+            );
+        }
+    }
+
+    /**
+     * Cache all module statuses for the tick run (one query, O(1) per job).
+     *
+     * @return array<string, bool> module_name (with _ wrappers) => is_enabled
+     */
+    private function cacheModuleStatuses(): array {
+        return CronjobUtils::moduleStatusMap();
+    }
+
+    /**
+     * Whether the source module of a job is available (exists and enabled).
+     * Jobs without a ":" in the name are hand-made and always available.
+     *
+     * @param array<string, bool> $module_status
+     */
+    private static function moduleIsAvailable(string $job_name, array $module_status): bool {
+        if ($module_status === []) {
+            return true; // dry-run or no cache – guard is a no-op
+        }
+        $colon = strpos($job_name, ':');
+        if ($colon === false) {
+            return true;
+        }
+        $module_name = '_' . substr($job_name, 0, $colon) . '_';
+
+        return $module_status[$module_name] ?? false;
+    }
+
+    /**
+     * Self-heal: auto-disable enabled jobs whose source module no longer
+     * exists in the module table (module was removed). Disabled modules
+     * are NOT auto-disabled (the module might be re-enabled).
+     *
+     * @param array<string, bool> $module_status
+     *
+     * @return int number of auto-disabled jobs
+     */
+    private static function disableOrphanedJobs(array $module_status, string $now): int {
+        return JobRepository::disableOrphanedJobs($module_status, $now);
     }
 }

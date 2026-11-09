@@ -27,6 +27,7 @@ namespace Schwendinger\Webtrees\Module\Cronjob\Services;
 
 use Fisharebest\Webtrees\DB;
 use PDOException;
+use Schwendinger\Webtrees\Helpers\MoreI18N;
 use Schwendinger\Webtrees\Module\Cronjob\Services\PseudoEvents\PseudoEventService;
 
 use function array_map;
@@ -97,6 +98,13 @@ final class EventCatalogService {
                 'payload'     => $detector->payloadKeys(),
             ];
         }
+
+        // 2b. Reserved built-in events (not detectors, always present).
+        $catalog['cronjob:run-once'] = [
+            'source'      => 'cronjob',
+            'description' => MoreI18N::translate('One-time job execution. After the run, the run-once trigger is removed. If no other triggers remain, the job is disabled.'),
+            'payload'     => ['source', 'reason'],
+        ];
 
         // 3. Route-triggered events (one entry per event; paths may repeat).
         foreach (RouteEventService::map() as $entry) {

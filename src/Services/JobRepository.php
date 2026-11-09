@@ -28,9 +28,12 @@ namespace Schwendinger\Webtrees\Module\Cronjob\Services;
 use DateTimeZone;
 use Fisharebest\Webtrees\DB;
 
+use function array_key_exists;
 use function date;
 use function ksort;
+use function strpos;
 use function strtotime;
+use function substr;
 
 /**
  * The single database access layer for the cj_job / cj_run / cj_job_trigger
@@ -561,6 +564,74 @@ final class JobRepository {
             ->orderByDesc('started_at')
             ->orderByDesc('id')
             ->first();
+    }
+
+    /**
+     * Remove the cronjob:run-once event trigger for a job. Returns the
+     * number of rows deleted (0 or 1).
+     */
+    public static function removeRunOnceTrigger(int $job_id): int {
+        return (int) DB::table('cj_job_trigger')
+            ->where('job_id', $job_id)
+            ->where('trigger_type', 'event')
+            ->where('event_name', 'cronjob:run-once')
+            ->delete();
+    }
+
+    /**
+     * Count the number of triggers for a job.
+     */
+    public static function countTriggers(int $job_id): int {
+        return (int) DB::table('cj_job_trigger')->where('job_id', $job_id)->count();
+    }
+
+    /**
+     * Disable a job (set enabled=0).
+     */
+    public static function disableJob(int $job_id, string $now): void {
+        DB::table('cj_job')
+            ->where('id', $job_id)
+            ->update(['enabled' => 0, 'updated_at' => $now]);
+    }
+
+    /**
+     * All enabled jobs whose name contains ":" (module-originated).
+     *
+     * @return list<object>
+     */
+    public static function enabledJobsWithModulePrefix(): array {
+        return DB::table('cj_job')
+            ->where('enabled', 1)
+            ->where('name', 'like', '%:%')
+            ->get()->all();
+    }
+
+    /**
+     * Self-heal: disable all enabled module-prefix jobs whose source module
+     * no longer exists in the module table.
+     *
+     * @param array<string, bool> $module_status
+     *
+     * @return int number of jobs disabled
+     */
+    public static function disableOrphanedJobs(array $module_status, string $now): int {
+        if ($module_status === []) {
+            return 0;
+        }
+        $count = 0;
+        foreach (self::enabledJobsWithModulePrefix() as $job) {
+            $colon = strpos($job->name, ':');
+            if ($colon === false) {
+                continue;
+            }
+            $module_name = '_' . substr($job->name, 0, $colon) . '_';
+            if (!array_key_exists($module_name, $module_status)) {
+                self::disableJob((int) $job->id, $now);
+                $count++;
+            }
+        }
+
+        return $count;
     }
 
 }

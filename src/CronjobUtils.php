@@ -25,6 +25,7 @@ declare(strict_types=1);
 
 namespace Schwendinger\Webtrees\Module\Cronjob;
 
+use Fisharebest\Webtrees\DB;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Webtrees;
 use Schwendinger\Webtrees\Module\Cronjob\Services\JobRunner;
@@ -169,5 +170,25 @@ final class CronjobUtils {
         }
 
         return I18N::translate($title);
+    }
+
+    /**
+     * Map of all module statuses (module_name => is_enabled). Used for the
+     * module guard (tick) and the admin badges (view).
+     *
+     * @return array<string, bool>
+     */
+    public static function moduleStatusMap(): array {
+        try {
+            $rows = DB::table('module')->select('module_name', 'status')->get()->all();
+        } catch (Throwable) {
+            return [];
+        }
+        $map = [];
+        foreach ($rows as $row) {
+            $map[(string) $row->module_name] = ((string) $row->status) === '1' || ((string) $row->status) === 'true' || ((string) $row->status) === 'enabled';
+        }
+
+        return $map;
     }
 }
