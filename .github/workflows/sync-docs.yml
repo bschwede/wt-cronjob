@@ -1,0 +1,46 @@
+name: Sync Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**/*.php'
+      - 'cron-jobs.php'
+      - 'util/generate-class-hierarchy.php'
+      - 'util/generate-cron-jobs-doc.php'
+      - 'util/extract-po-json.php'
+      - 'resources/lang/de.po'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync artifacts to wt-modules
+        env:
+          WT_MODULES_TOKEN: ${{ secrets.WT_MODULES_TOKEN }}
+        run: |
+          git clone --depth 1 https://x-access-token:${WT_MODULES_TOKEN}@codeberg.org/bschwede/wt-modules.git /tmp/wt-modules
+          mkdir -p /tmp/wt-modules/content/en/includes/cronjob
+          mkdir -p /tmp/wt-modules/content/de/includes/cronjob
+
+          # --- DE i18n extraction (PO → JSON, PHP, no npm) ---
+          php util/extract-po-json.php > util/i18n-de.json
+
+          # --- class-hierarchy fragment (language-neutral, EN + DE) ---
+          php util/generate-class-hierarchy.php > /tmp/wt-modules/content/en/includes/cronjob/class-hierarchy.md
+          cp /tmp/wt-modules/content/en/includes/cronjob/class-hierarchy.md /tmp/wt-modules/content/de/includes/cronjob/class-hierarchy.md
+
+          # --- cron-jobs reference (EN + DE) ---
+          php util/generate-cron-jobs-doc.php > /tmp/wt-modules/content/en/includes/cronjob/cron-jobs.md
+          php util/generate-cron-jobs-doc.php --lang=de > /tmp/wt-modules/content/de/includes/cronjob/cron-jobs.md
+
+          cd /tmp/wt-modules
+          git add content/en/includes/cronjob/ content/de/includes/cronjob/
+          if ! git diff --cached --quiet; then
+            git commit -m "sync: cronjob artifacts $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "No changes - skipping commit"
+          fi

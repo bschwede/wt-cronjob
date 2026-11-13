@@ -1,3 +1,4 @@
 vendor/*
 dist/*
 resources/lang/*.php
+util/i18n-*.json
