@@ -32,7 +32,7 @@ $crumbs[0] = I18N::translate('History');
 ?>
 <?= view('components/breadcrumbs', ['links' => $crumbs]) ?>
 
-<h1>
+<h1 id="job-history">
     <?= I18N::translate('Run History') ?>
     <?php if ($job !== null): ?>
         - <?= e(CronjobUtils::translateJobTitle((string) $job->title)) ?>

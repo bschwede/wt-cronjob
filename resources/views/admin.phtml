@@ -323,7 +323,7 @@ $watch_last    = (int) ($watch['last_tick'] ?? 0);
   <div class="accordion-item">
     <h2 class="accordion-header" id="acc-install-head">
       <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc-install" aria-expanded="<?= $last_tick_age === null ? 'true' : 'false'?>" aria-controls="acc-install">
-        <strong><?= I18N::translate('Installation') ?></strong>
+        <strong id="install"><?= I18N::translate('Installation') ?></strong>
       </button>
     </h2>
     <div id="acc-install" class="accordion-collapse collapse<?= $last_tick_age === null ? ' show' : '' ?>" aria-labelledby="acc-install-head">
@@ -460,7 +460,7 @@ $watch_last    = (int) ($watch['last_tick'] ?? 0);
   <div class="accordion-item">
     <h2 class="accordion-header" id="acc-event-head">
       <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc-event" aria-expanded="false" aria-controls="acc-event">
-        <strong><?= MoreI18N::xlate('Events') ?></strong>
+        <strong id="events"><?= MoreI18N::xlate('Events') ?></strong>
       </button>
     </h2>
     <div id="acc-event" class="accordion-collapse collapse" aria-labelledby="acc-event-head">
@@ -572,7 +572,7 @@ $watch_last    = (int) ($watch['last_tick'] ?? 0);
   <div class="accordion-item">
     <h2 class="accordion-header" id="acc-command-head">
       <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc-command" aria-expanded="false" aria-controls="acc-command">
-        <strong><?= I18N::translate('Commands') ?>
+        <strong id="commands"><?= I18N::translate('Commands') ?>
             </strong>
         </button>
     </h2>

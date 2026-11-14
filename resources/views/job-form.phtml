@@ -80,7 +80,7 @@ if ($copy_of !== null) {
 ?>
 <?= view('components/breadcrumbs', ['links' => $crumbs]) ?>
 
-<h1><?= $header ?></h1>
+<h1 id="job-form"><?= $header ?></h1>
 
 <form method="post" action="<?= e(route(ClassName::get(ClassName::MODULE), ['module' => $module->name(), 'action' => 'AdminJobSave'])) ?>" class="needs-validation" novalidate>
     <?= csrf_field() ?>
