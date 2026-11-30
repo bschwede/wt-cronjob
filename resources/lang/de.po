@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: modules_v 4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-10 20:40+0200\n"
+"POT-Creation-Date: 2026-11-30 18:09+0100\n"
 "PO-Revision-Date: 2026-11-05 10:27+0000\n"
 "Last-Translator: bschwede <bschwede@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/wt-modules/"
@@ -15,499 +15,78 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.10.1\n"
 
-msgid "Failed login attempts (log type auth, message prefix \"Login failed\")"
-msgstr ""
-"Fehlgeschlagene Anmeldeversuche (Protokolltyp „auth“, Meldungspräfix "
-"„Anmeldung fehlgeschlagen“)"
-
-msgid "Successful logins (log type auth, message prefix \"Login: \")"
-msgstr ""
-"Erfolgreiche Anmeldungen (Protokolltyp „auth“, Meldungspräfix „Login: “)"
-
-msgid "Logouts (log type auth, message prefix \"Logout: \")"
-msgstr "Abmeldungen (Protokolltyp „auth“, Nachrichtenpräfix „Logout: “)"
-
-msgid ""
-"Application errors (log type error - the message is the exception trace)"
-msgstr ""
-"Anwendungsfehler (Protokolltyp „Fehler“ – die Meldung ist der Ausnahme-Trace)"
-
-msgid "Record updates (log type edit, message prefix \"Update: \")"
-msgstr ""
-"Datensatzaktualisierungen (Protokolltyp „Bearbeiten“, Meldungspräfix "
-"„Aktualisierung:“ )"
-
-msgid "Record deletions (log type edit, message prefix \"Delete: \")"
-msgstr ""
-"Löschen von Datensätzen (Protokolltyp „Bearbeiten“, Meldungspräfix „Löschen: "
-"“)"
-
-msgid "Searches (log type search - one log row per searched tree)"
-msgstr ""
-"Suchvorgänge (Suche nach Protokolltyp – eine Protokollzeile pro gesuchtem "
-"Baum)"
-
-msgid "Read-only: list all site settings."
-msgstr "Nur-Lese-Zugriff: Alle Website-Einstellungen auflisten."
-
-msgid ""
-"Export a whole tree as a GEDCOM file into data directory (full personal "
-"data)."
-msgstr ""
-"Einen gesamten Stammbaum als GEDCOM-Datei ins data Verzeichnis exportieren "
-"(vollständige Personendaten)."
-
-msgid "List all trees."
-msgstr "Alle Stammbäume auflisten."
-
-msgid "List all users (includes e-mail addresses)."
-msgstr "Alle Benutzer auflisten (inklusive E-Mailadressen)."
-
-msgid ""
-"Read or write site settings (a job may only use the read-only --list "
-"argument)."
-msgstr ""
-"Site-Einstellungen lesen oder schreiben (ein Job darf nur das "
-"schreibgeschützte Argument --list verwenden)."
-
-#, php-format
-msgid "every minute"
-msgid_plural "every %1$d minutes"
-msgstr[0] "jede Minute"
-msgstr[1] "alle %1$d Minuten"
-
-msgid "hourly"
-msgstr "stündlich"
-
-#, php-format
-msgid "daily at %1$s"
-msgstr "täglich um %1$s"
-
-msgid "weekly on Sunday at 00:00"
-msgstr "wöchentlich sonntags um 00:00 Uhr"
-
-#, php-format
-msgid "on day %1$d of each month at %2$s"
-msgstr "am %1$d. Tag jedes Monats um %2$s"
-
-msgid "yearly on January 1 at 00:00"
-msgstr "jährlich am 1. Januar um 00:00 Uhr"
-
-#, php-format
-msgid "every hour at minute %1$d"
-msgstr "jede Stunde zur Minute %1$d"
-
-#, php-format
-msgid "on %1$s at %2$s"
-msgstr "am %1$s um %2$s"
-
-#, php-format
-msgid "%1$s to %2$s"
-msgstr "%1$s bis %2$s"
-
+#: src/Services/CronExpressionService.php:256
 #, php-format
 msgid "%1$s and %2$s"
 msgstr "%1$s und %2$s"
 
+#: src/Services/CronExpressionService.php:249
 #, php-format
-msgid "Job name must be a slug: %1$s, max %2$s characters."
-msgstr "Der Aufgabenname muss ein Slug sein: %1$s, maximal %2$s Zeichen."
+msgid "%1$s to %2$s"
+msgstr "%1$s bis %2$s"
 
-msgid "Job title must not be empty."
-msgstr "Die Aufgabenbezeichnung darf nicht leer sein."
+#: resources/views/admin.phtml:413
+msgid "(none found)"
+msgstr "(keine gefunden)"
 
+#: resources/views/job-form.phtml:218
 #, php-format
-msgid "Job title must be at most %d characters."
-msgstr "Die Aufgabenbezeichnung darf höchstens %d Zeichen lang sein."
-
-#, php-format
-msgid "Arguments must be at most %d characters."
-msgstr "Argumente dürfen höchstens %d Zeichen lang sein."
-
-#, php-format
-msgid "Command must be a %1$s path or an allowlisted core command."
+msgid "A %1s path or an allowlisted core command (%2$s)."
 msgstr ""
-"Der Befehl muss ein %1$s-Pfad oder ein in der Whitelist aufgeführter "
-"Kernbefehl sein."
+"Ein %1s-Pfad oder ein in der Whitelist aufgeführter Core-Befehl (%2$s)."
 
-#, php-format
-msgid "Invalid command: %s"
-msgstr "Ungültiger Befehl: %s"
-
-#, php-format
-msgid "cronjob: job \"%1$s\" failed (%2$s)"
-msgstr "Cronjob: Der Job „%1$s“ ist fehlgeschlagen (%2$s)"
-
-msgid "A scheduled cronjob job failed. Details:"
-msgstr "Ein geplanter Cronjob ist fehlgeschlagen. Details:"
-
-msgid "Job"
-msgstr "Aufgabe"
-
-msgid "Exit code"
-msgstr "Exit-Code"
-
-msgid "Duration"
-msgstr "Dauer"
-
-msgid "Started (UTC)"
-msgstr "Beginn (UTC)"
-
-msgid "Last output"
-msgstr "Letzte Ausgabe"
-
-msgid "Cron Job Scheduler"
-msgstr "Cron-Job-Planer"
-
-msgid ""
-"Schedule and monitor maintenance jobs: cron expressions, run history and "
-"manual trigger."
-msgstr ""
-"Wartungsaufträge planen und überwachen: Cron-Ausdrücke, Ausführungshistorie "
-"und manuelle Auslösung."
-
+#: src/CronjobModule.php:355
 msgid "A job with this name already exists."
 msgstr "Ein Job mit diesem Namen existiert bereits."
 
-msgid "Job saved."
-msgstr "Aufgabe gespeichert."
+#: src/Services/NotifyService.php:100
+msgid "A scheduled cronjob job failed. Details:"
+msgstr "Ein geplanter Cronjob ist fehlgeschlagen. Details:"
 
-msgid "Run History"
-msgstr "Ausführungshistorie"
-
-msgid "Job queued - it will run at the next tick (within 60 seconds)."
-msgstr ""
-"Aufgabe in der Warteschlange – er wird beim nächsten Tick (innerhalb von 60 "
-"Sekunden) ausgeführt."
-
+#: resources/views/admin.phtml:436
 msgid ""
-"Job queued - it is disabled, so it will run once at the next tick after it "
-"is (re-)enabled."
+"A watch daemon that is already running keeps using its current binary until "
+"it is restarted."
 msgstr ""
-"Aufgabe in der Warteschlange – er ist deaktiviert, wird also beim nächsten "
-"Tick ausgeführt, nachdem er (wieder) aktiviert wurde."
-
-msgid "Job not found."
-msgstr "Stelle nicht gefunden."
-
-msgid "Job enabled."
-msgstr "Aufgabe aktiviert."
-
-msgid "Job disabled."
-msgstr "Aufgabe deaktiviert."
-
-msgid "Failure notification enabled."
-msgstr "Fehlerbenachrichtigung aktiviert."
-
-msgid "Failure notification disabled."
-msgstr "Fehlermeldung deaktiviert."
-
-msgid "Route events disabled."
-msgstr "Route-Ereignisse deaktiviert."
-
-msgid "Route events enabled."
-msgstr "Route-Ereignisse aktiviert."
-
-msgid ""
-"This job is not (any longer) offered by a module - reset is not possible."
-msgstr ""
-"Diese Aufgabe wird (nicht mehr) von einem Modul angeboten – ein Zurücksetzen "
-"ist nicht möglich."
-
-msgid "Job reset to the module defaults."
-msgstr "Die Aufgabe wurde auf die Standardwerte des Moduls zurückgesetzt."
-
-msgid "Job deleted."
-msgstr "Aufgabe gelöscht."
-
-msgid "Debug logging disabled."
-msgstr "Debug-Protokollierung deaktiviert."
-
-msgid "Debug logging enabled."
-msgstr "Debug-Protokollierung aktiviert."
-
-msgid ""
-"The watch daemon needs proc_open(), which is disabled on this server. Use an "
-"OS cron or systemd timer instead."
-msgstr ""
-"Der Watch-Daemon benötigt „proc_open()“, was auf diesem Server deaktiviert "
-"ist. Verwenden Sie stattdessen einen Cron-Job des Betriebssystems oder einen "
-"systemd-Timer."
-
-msgid "Watch daemon started."
-msgstr "Der Watch-Daemon wurde gestartet."
-
-msgid ""
-"The watch daemon could not be started (proc_open is disabled or it is "
-"already running)."
-msgstr ""
-"Der Watch-Daemon konnte nicht gestartet werden (proc_open ist deaktiviert "
-"oder der Daemon läuft bereits)."
-
-msgid ""
-"Watch daemon stopped - it exits within about a minute and will not restart."
-msgstr ""
-"Der Watch-Daemon wurde angehalten – er wird nach etwa einer Minute beendet "
-"und startet nicht erneut."
-
-#, php-format
-msgid "The path may only contain letters, digits, spaces and the characters %s"
-msgstr ""
-"Der Pfad darf nur Buchstaben, Ziffern, Leerzeichen und die Zeichen %s "
-"enthalten."
-
-msgid "PHP binary: automatic detection enabled."
-msgstr "PHP-Binärdatei: Automatische Erkennung aktiviert."
-
-#, php-format
-msgid "PHP binary set to %s."
-msgstr "PHP-Binärdatei auf %s gesetzt."
-
-msgid "Webhook token regenerated - update any external sender."
-msgstr ""
-"Webhook-Token neu generiert – bitte aktualisieren Sie alle externen Absender."
-
-#. I18N: default title of the pseudo-events job (job list in the cronjob admin)
-msgid "Cronjob: Pseudo-Events (log-table pollers)"
-msgstr "Cronjob: Pseudo-Ereignisse (Log-Tabellen-Abfragen)"
-
-#. I18N: command description for pseudo-events.php (command catalog in the cronjob admin)
-msgid ""
-"Poll the webtrees log table (failed logins, logins, logouts, errors, record "
-"edits, searches) and queue one event per new matching log entry for the tick."
-msgstr ""
-"Rufe die Protokolltabelle von webtrees ab (fehlgeschlagene Anmeldungen, "
-"Anmeldungen, Abmeldungen, Fehler, Datensatzänderungen, Suchvorgänge) und "
-"stelle für jeden neuen passenden Protokolleintrag ein Ereignis in die "
-"Warteschlange für den Tick."
-
-#. I18N: parameter description for --force (command catalog in the cronjob admin)
-msgid "Bypass the 5-minute cooldown (a manual run)."
-msgstr "Die 5-minütige Abklingzeit umgehen (manueller Durchlauf)."
+"Ein bereits laufender Watch-Daemon verwendet so lange seine aktuelle "
+"Binärdatei, bis er neu gestartet wird."
 
 #. I18N: command description for smoke-job.php (command catalog in the cronjob admin)
+#: cron-jobs.php:84
 msgid "Acceptance-test job for the cronjob module. It only prints and exits 0."
 msgstr ""
 "Akzeptanztest-Job für das Cronjob-Modul. Er gibt lediglich eine Ausgabe aus "
 "und beendet sich mit dem Status 0."
 
-#. I18N: parameter description for --sleep=N (command catalog in the cronjob admin)
-msgid "keeps the process alive for N seconds (timeout testing)"
-msgstr "hält den Prozess N Sekunden lang am Laufen (Timeout-Test)"
+#: resources/views/job-form.phtml:160
+msgid "Add cron trigger"
+msgstr "Cron-Auslöser hinzufügen"
 
+#: resources/views/job-form.phtml:191
+msgid "Add event trigger"
+msgstr "Ereignisauslöser hinzufügen"
+
+#: resources/views/admin.phtml:542
 msgid ""
-"The site is offline (data/offline.txt) - the tick is skipped and no jobs run "
-"until it is removed again (e.g. during a webtrees update)."
+"All known event names: announced by modules, built-in pseudo-events "
+"(cronjob:…), route events (_route:…) and names currently listened for by an "
+"enabled job. Synced by the tick; use these names in the “Event name” field "
+"of an event job."
 msgstr ""
-"Die Website ist offline (data/offline.txt) – der Eintrag wird übersprungen, "
-"und es werden keine Jobs ausgeführt, bis er wieder entfernt wird (z. B. bei "
-"einer Webtrees-Aktualisierung)."
+"Alle bekannten Ereignisnamen: von Modulen gemeldete Ereignisse, integrierte "
+"Pseudo-Ereignisse (cronjob:…), Route-Ereignisse (_route:…) sowie Namen, auf "
+"die ein aktivierter Job derzeit wartet. Die Synchronisierung erfolgt über "
+"den Tick; verwenden Sie diese Namen im Feld „Ereignisname“ eines Ereignis-"
+"Jobs."
 
-msgid ""
-"Bundled cron library missing: fetch dragonmantank/cron-expression into "
-"modules_v4/cronjob/vendor/ (see the module README, section \"Bundled "
-"dependency\"). Scheduling is paused until then."
-msgstr ""
-"Die mitgelieferte Cron-Bibliothek fehlt: Laden Sie „dragonmantank/cron-"
-"expression“ in den Ordner „modules_v4/cronjob/vendor/“ herunter (siehe "
-"README des Moduls, Abschnitt „Mitgelieferte Abhängigkeiten“). Bis dahin wird "
-"die Planung ausgesetzt."
-
+#: resources/views/admin.phtml:74 resources/views/job-form.phtml:159
 #, php-format
 msgid "All times are UTC (webtrees server time). Current time (UTC): %s"
 msgstr ""
 "Alle Zeiten sind in UTC angegeben (Webtrees-Serverzeit). Aktuelle Uhrzeit "
 "(UTC): %s"
 
-msgid "Installation"
-msgstr "Installation"
-
-#, php-format
-msgid ""
-"The tick does not appear to have run yet, so this module does not yet have "
-"any functionality. Please refer to the information in the “%s” section."
-msgstr ""
-"Der Tick scheint noch nicht gelaufen zu sein, so dass dieses Modul noch "
-"keine Funktion hat. Bitte die Informationen im Abschnitt „%s“ "
-"berücksichtigen."
-
-#, php-format
-msgid "Time elapsed since the last tick execution: %s s"
-msgstr "Zeit vergangen seit der letzten Tick-Ausführung: %s s"
-
-msgid "New Job"
-msgstr "Neuer Job"
-
-msgid ""
-"No jobs yet. Create the first one (e.g. the linkenhancer link-index update)."
-msgstr ""
-"Es gibt noch keine Aufträge. Erstellen Sie den ersten (z. B. die "
-"Aktualisierung des Link-Index von LinkEnhancer)."
-
-msgid "Triggers"
-msgstr "Auslöser"
-
-msgid "Next Run (UTC)"
-msgstr "Nächster Lauf (UTC)"
-
-msgid "Last Run"
-msgstr "Letzter Lauf"
-
-msgid "Notify"
-msgstr "Benachrichtigen"
-
-msgid "Timeout"
-msgstr "Zeitüberschreitung"
-
-#, php-format
-msgid ""
-"Seeded automatically from the %s manifest (cron-jobs.php / getCronJobs()). "
-"The \"Reset\" button restores the module defaults."
-msgstr ""
-"Wird automatisch aus dem %s-Manifest geladen (cron-jobs.php / "
-"getCronJobs()). Über die Schaltfläche „Zurücksetzen“ werden die "
-"Standardeinstellungen des Moduls wiederhergestellt."
-
-msgid ""
-"This job has no usable trigger (pathological legacy row) - edit and save it "
-"to set one."
-msgstr ""
-"Dieser Job verfügt über keinen verwendbaren Trigger (pathologische "
-"Altdatenzeile) – bearbeiten und speichern Sie ihn, um einen festzulegen."
-
-msgid "no trigger"
-msgstr "kein Auslöser"
-
-msgid "event"
-msgstr "Ereignis"
-
-msgid ""
-"This event no longer exists (core update, mapping change or removed built-in "
-"detector) - the job can never fire on it. Edit the job and pick a current "
-"event."
-msgstr ""
-"Dieses Ereignis existiert nicht mehr (Kern-Update, Änderung der Zuordnung "
-"oder Entfernung des integrierten Detektors) – der Job kann daher niemals "
-"darauf ausgelöst werden. Bearbeiten Sie den Job und wählen Sie ein aktuelles "
-"Ereignis aus."
-
-msgid "unknown event"
-msgstr "unbekanntes Ereignis"
-
-msgid "triggered by"
-msgstr "ausgelöst durch"
-
-msgid "History"
-msgstr "Historie"
-
-msgid "on"
-msgstr "an"
-
-msgid "off"
-msgstr "aus"
-
-#, php-format
-msgid "notify on failure: %s"
-msgstr "Bei Fehler benachrichtigen: %s"
-
-msgid "s"
-msgstr "s"
-
-msgid "Run at the next tick (within 60 seconds)"
-msgstr ""
-"Bei der nächsten Tick-Aktualisierung ausführen (innerhalb von 60 Sekunden)"
-
-msgid ""
-"The job is disabled - the queued run happens at the next tick after it is "
-"(re-)enabled"
-msgstr ""
-"Die Aufgabe ist deaktiviert – die Ausführung aus der Warteschlange erfolgt "
-"beim nächsten Tick, nachdem er (wieder) aktiviert wurde."
-
-msgid "Run now"
-msgstr "Jetzt ausführen"
-
-msgid ""
-"Open the form prefilled with a copy of this job (new -copy slug, starts "
-"disabled)"
-msgstr ""
-"Öffnen Sie das Formular, das bereits mit einer Kopie dieser Aufgabe "
-"vorbelegt ist (neue Kopie, zunächst deaktiviert)"
-
-msgid "Duplicate"
-msgstr "Duplikat"
-
-msgid ""
-"Reset this job to the module defaults? Your changes (title, schedule, "
-"command, arguments, enabled state) will be lost; the notification setting is "
-"kept."
-msgstr ""
-"Sollen die Standardeinstellungen des Moduls für diesen Job wiederhergestellt "
-"werden? Ihre Änderungen (Titel, Zeitplan, Befehl, Argumente, "
-"Aktivierungsstatus) gehen dabei verloren; die Benachrichtigungseinstellung "
-"bleibt erhalten."
-
-msgid "Restore the settings currently offered by the module manifest"
-msgstr ""
-"Die derzeit im Modul-Manifest angebotenen Einstellungen wiederherstellen"
-
-msgid "Delete this job and its run history?"
-msgstr "Diese Aufgabe und dessen Ausführungshistorie löschen?"
-
-msgid "Use one of the following install options, not both."
-msgstr ""
-"Verwenden Sie eine der folgenden Installationsoptionen, jedoch nicht beide."
-
-msgid "Watch daemon (no OS cron needed)"
-msgstr "Watch-Daemon (kein OS-Cron erforderlich)"
-
-msgid ""
-"Runs the tick from a resident process instead of an OS cron / systemd timer "
-"- for hosts without cron. A watchdog restarts it automatically if it dies."
-msgstr ""
-"Führt den Tick über einen residenten Prozess statt über einen Cron- oder "
-"systemd-Timer des Betriebssystems aus – für Hosts ohne Cron. Ein Watchdog "
-"startet ihn automatisch neu, falls er abstürzt."
-
-msgid "running"
-msgstr "laufend"
-
-msgid "stopped"
-msgstr "angehalten"
-
-#, php-format
-msgid "Last activity (UTC): %s"
-msgstr "Letzte Aktivität (UTC): %s"
-
-#, php-format
-msgid "PID: %d"
-msgstr "PID: %d"
-
-msgid "Stop watch"
-msgstr "Watch-Daemon stoppen"
-
-msgid "Start watch"
-msgstr "Watch-Daemon starten"
-
-msgid "Trigger Installation"
-msgstr "Trigger-Installation"
-
-msgid ""
-"The module itself does not start. One OS trigger (a per-minute timer) or the "
-"built-in watch daemon must call the tick once per minute. Pick the option "
-"for your OS below - the paths are already filled in for this installation."
-msgstr ""
-"Das Modul selbst startet nicht. Ein Betriebssystem-Trigger (ein "
-"Minutentimer) oder der integrierte Watch-Daemon muss den „Tick“ einmal pro "
-"Minute aufrufen. Wählen Sie unten die Option für Ihr Betriebssystem aus – "
-"die Pfade sind für diese Installation bereits voreingestellt."
-
-msgid "Option: Windows Task Scheduler (every minute)"
-msgstr "Option: Windows-Aufgabenplaner (jede Minute)"
-
-msgid "Install command"
-msgstr "Befehl zur Installation"
-
+#: resources/views/admin.phtml:383
 msgid ""
 "Alternatively: the watch daemon (left fieldset) runs the tick with no OS "
 "trigger at all. For a server that runs without a logged-in user, set the "
@@ -520,18 +99,604 @@ msgstr ""
 "wird, ob der Benutzer angemeldet ist oder nicht“ (Aufgabeneigenschaften → "
 "Allgemein; hierfür ist ein Passwort erforderlich)."
 
-msgid "Option A: classic cron (every minute)"
-msgstr "Option A: klassischer Cron (jede Minute)"
+#: src/Services/PseudoEvents/PseudoEventService.php:97
+msgid ""
+"Application errors (log type error - the message is the exception trace)"
+msgstr ""
+"Anwendungsfehler (Protokolltyp „Fehler“ – die Meldung ist der Ausnahme-Trace)"
 
-msgid "Option B: systemd timer"
-msgstr "Option B: systemd-Timer"
+#: resources/views/job-form.phtml:223
+msgid "Arguments (optional)"
+msgstr "Argumente (optional)"
 
+#: src/Services/JobFormHandler.php:161
+#, php-format
+msgid "Arguments must be at most %d characters."
+msgstr "Argumente dürfen höchstens %d Zeichen lang sein."
+
+#: resources/views/job-form.phtml:283
+msgid "Available parameters"
+msgstr "Verfügbare Parameter"
+
+#: resources/views/admin.phtml:69
+msgid ""
+"Bundled cron library missing: fetch dragonmantank/cron-expression into "
+"modules_v4/cronjob/vendor/ (see the module README, section \"Bundled "
+"dependency\"). Scheduling is paused until then."
+msgstr ""
+"Die mitgelieferte Cron-Bibliothek fehlt: Laden Sie „dragonmantank/cron-"
+"expression“ in den Ordner „modules_v4/cronjob/vendor/“ herunter (siehe "
+"README des Moduls, Abschnitt „Mitgelieferte Abhängigkeiten“). Bis dahin wird "
+"die Planung ausgesetzt."
+
+#. I18N: parameter description for --force (command catalog in the cronjob admin)
+#: cron-jobs.php:76
+msgid "Bypass the 5-minute cooldown (a manual run)."
+msgstr "Die 5-minütige Abklingzeit umgehen (manueller Durchlauf)."
+
+#: resources/views/admin.phtml:594 resources/views/job-form.phtml:206
+#: resources/views/job-form.phtml:209
+msgid "Command"
+msgstr "Befehl"
+
+#: resources/views/admin.phtml:583
+msgid "Command catalog"
+msgstr "Befehlskatalog"
+
+#: src/Services/JobFormHandler.php:166
+#, php-format
+msgid "Command must be a %1$s path or an allowlisted core command."
+msgstr ""
+"Der Befehl muss ein %1$s-Pfad oder ein in der Whitelist aufgeführter "
+"Kernbefehl sein."
+
+#: resources/views/admin.phtml:575
+msgid "Commands"
+msgstr "Befehle"
+
+#: src/CronjobModule.php:125 src/CronjobModule.php:281
+msgid "Cron Job Scheduler"
+msgstr "Cron-Job-Planer"
+
+#. I18N: default title of the pseudo-events job (job list in the cronjob admin)
+#: cron-jobs.php:54
+msgid "Cronjob: Pseudo-Events (log-table pollers)"
+msgstr "Cronjob: Pseudo-Ereignisse (Log-Tabellen-Abfragen)"
+
+#: resources/views/admin.phtml:412
+msgid "Currently used:"
+msgstr "Derzeit verwendet:"
+
+#: resources/views/admin.phtml:442
+msgid "Debug logging"
+msgstr "Debug-Protokollierung"
+
+#: src/CronjobModule.php:600
+msgid "Debug logging disabled."
+msgstr "Debug-Protokollierung deaktiviert."
+
+#: src/CronjobModule.php:600
+msgid "Debug logging enabled."
+msgstr "Debug-Protokollierung aktiviert."
+
+#: resources/views/admin.phtml:297
+msgid "Delete this job and its run history?"
+msgstr "Diese Aufgabe und dessen Ausführungshistorie löschen?"
+
+#: resources/views/admin.phtml:483
+msgid ""
+"Detects mutations directly from their HTTP route (e.g. a note edit) and "
+"queues a matching event immediately - in addition to the polling pseudo-"
+"events above. Only curated routes fire, only while this is enabled AND a "
+"matching event job is listening."
+msgstr ""
+"Erkennt Mutationen direkt anhand ihrer HTTP-Route (z. B. eine "
+"Notizbearbeitung) und stellt ein passendes Ereignis sofort in die "
+"Warteschlange – zusätzlich zu den oben genannten Pseudo-Ereignissen durch "
+"Abfrage. Es werden nur kuratierte Routen ausgelöst, und zwar nur, solange "
+"diese Funktion aktiviert ist UND ein passender Ereignis-Job auf Ereignisse "
+"wartet."
+
+#: resources/views/admin.phtml:492
+msgid "Disable route events"
+msgstr "Route-Ereignisse deaktivieren"
+
+#: resources/views/admin.phtml:283
+msgid "Duplicate"
+msgstr "Duplikat"
+
+#: resources/views/job-history.phtml:70 src/Services/NotifyService.php:105
+msgid "Duration"
+msgstr "Dauer"
+
+#: resources/views/job-form.phtml:73
+msgid "Edit Job"
+msgstr "Aufgabe bearbeiten"
+
+#: resources/views/admin.phtml:451
+msgid "Enable debug logging"
+msgstr "Debug-Protokollierung aktivieren"
+
+#: resources/views/admin.phtml:492
+msgid "Enable route events"
+msgstr "Route-Ereignisse aktivieren"
+
+#: resources/views/admin.phtml:444
+msgid ""
+"Enables verbose debug and trace log output to the PHP error log. Useful when "
+"diagnosing module issues."
+msgstr ""
+"Aktiviert die Ausgabe ausführlicher Debug- und Trace-Protokolle im PHP-"
+"Fehlerprotokoll. Nützlich bei der Fehlerbehebung in Modulen."
+
+#: resources/views/admin.phtml:511
+msgid "Endpoint"
+msgstr "Endpunkt"
+
+#: resources/views/admin.phtml:540
+msgid "Event catalog"
+msgstr "Ereignis-Katalog"
+
+#: resources/views/job-form.phtml:170
+msgid "Event triggers"
+msgstr "Ereignisauslöser"
+
+#: resources/views/admin.phtml:500
+msgid "Event webhook (external trigger)"
+msgstr "Ereignis-Webhook (externer Auslöser)"
+
+#: resources/views/admin.phtml:585
+msgid ""
+"Every command a job may run: the allowlisted core commands, commands "
+"announced by modules (with their available parameters) and module CLI "
+"scripts. A module that announces commands curates its own list, so its "
+"internal scripts (e.g. cronjob tick/watch/wrap) are not offered. Use these "
+"in the “Command” field of a job."
+msgstr ""
+"Alle Befehle, die ein Job ausführen kann: die auf der Whitelist stehenden "
+"Kernbefehle, von Modulen angekündigte Befehle (mit ihren verfügbaren "
+"Parametern) und CLI-Skripte der Module. Ein Modul, das Befehle bereitstellt, "
+"verwaltet seine eigene Liste, sodass seine internen Skripte (z. B. cronjob "
+"tick/watch/wrap) nicht angeboten werden. Verwenden Sie diese im Feld "
+"„Befehl“ eines Jobs."
+
+#: resources/views/job-history.phtml:69
+msgid "Exit"
+msgstr "Beenden"
+
+#: src/Services/NotifyService.php:104
+msgid "Exit code"
+msgstr "Exit-Code"
+
+#: src/Services/CommandCatalogService.php:89
+msgid ""
+"Export a whole tree as a GEDCOM file into data directory (full personal "
+"data)."
+msgstr ""
+"Einen gesamten Stammbaum als GEDCOM-Datei ins data Verzeichnis exportieren "
+"(vollständige Personendaten)."
+
+#: resources/views/admin.phtml:503
+msgid ""
+"External systems can queue an event by GETting the endpoint below. Each "
+"queued event runs its matching event-triggered job(s) at the next tick. The "
+"token is required (send it in the X-Cronjob-Token header) and the endpoint "
+"is rate-limited."
+msgstr ""
+"Externe Systeme können ein Ereignis in die Warteschlange stellen, indem sie "
+"den unten angegebenen Endpunkt per GET-Anfrage aufrufen. Jedes in die "
+"Warteschlange gestellte Ereignis führt die zugehörigen ereignisgesteuerten "
+"Jobs beim nächsten Tick aus. Das Token ist erforderlich (senden Sie es im "
+"Header „X-Cronjob-Token“) und der Endpunkt unterliegt einer Ratenbegrenzung."
+
+#: src/Services/PseudoEvents/PseudoEventService.php:94
+msgid "Failed login attempts (log type auth, message prefix \"Login failed\")"
+msgstr ""
+"Fehlgeschlagene Anmeldeversuche (Protokolltyp „auth“, Meldungspräfix "
+"„Anmeldung fehlgeschlagen“)"
+
+#: src/CronjobModule.php:511
+msgid "Failure notification disabled."
+msgstr "Fehlermeldung deaktiviert."
+
+#: src/CronjobModule.php:511
+msgid "Failure notification enabled."
+msgstr "Fehlerbenachrichtigung aktiviert."
+
+#: resources/views/admin.phtml:516
+msgid ""
+"GET with query params event=<name> and data=<json> (optional); send the "
+"token in the X-Cronjob-Token header."
+msgstr ""
+"GET mit den Abfrageparametern „event=<name>“ und „data=<json>“ (optional); "
+"sende das Token im Header „X-Cronjob-Token“."
+
+#: resources/views/admin.phtml:245 resources/views/job-history.phtml:30
+msgid "History"
+msgstr "Historie"
+
+#: resources/views/admin.phtml:380
+msgid "Install command"
+msgstr "Befehl zur Installation"
+
+#: resources/views/admin.phtml:397
 msgid "Install commands"
 msgstr "Befehle zur Installation"
 
+#: resources/views/admin.phtml:79 resources/views/admin.phtml:326
+msgid "Installation"
+msgstr "Installation"
+
+#: src/Services/JobFormHandler.php:174
+#, php-format
+msgid "Invalid command: %s"
+msgstr "Ungültiger Befehl: %s"
+
+#: resources/views/job-form.phtml:154
+msgid "Invalid cron expression (5 fields, UTC)."
+msgstr "Ungültiger Cron-Ausdruck (5 Felder, UTC)."
+
+#: resources/views/admin.phtml:132 src/Services/NotifyService.php:102
+msgid "Job"
+msgstr "Aufgabe"
+
+#: src/CronjobModule.php:585
+msgid "Job deleted."
+msgstr "Aufgabe gelöscht."
+
+#: src/CronjobModule.php:489
+msgid "Job disabled."
+msgstr "Aufgabe deaktiviert."
+
+#: src/CronjobModule.php:489
+msgid "Job enabled."
+msgstr "Aufgabe aktiviert."
+
+#: src/Services/JobFormHandler.php:138
+#, php-format
+msgid "Job name must be a slug: %1$s, max %2$s characters."
+msgstr "Der Aufgabenname muss ein Slug sein: %1$s, maximal %2$s Zeichen."
+
+#: resources/views/job-history.phtml:43 src/CronjobModule.php:471
+#: src/CronjobModule.php:493 src/CronjobModule.php:515
+#: src/CronjobModule.php:546 src/CronjobModule.php:587
+msgid "Job not found."
+msgstr "Stelle nicht gefunden."
+
+#: src/CronjobModule.php:468
+msgid ""
+"Job queued - it is disabled, so it will run once at the next tick after it "
+"is (re-)enabled."
+msgstr ""
+"Aufgabe in der Warteschlange – er ist deaktiviert, wird also beim nächsten "
+"Tick ausgeführt, nachdem er (wieder) aktiviert wurde."
+
+#: src/CronjobModule.php:464
+msgid "Job queued - it will run at the next tick (within 60 seconds)."
+msgstr ""
+"Aufgabe in der Warteschlange – er wird beim nächsten Tick (innerhalb von 60 "
+"Sekunden) ausgeführt."
+
+#: src/CronjobModule.php:571
+msgid "Job reset to the module defaults."
+msgstr "Die Aufgabe wurde auf die Standardwerte des Moduls zurückgesetzt."
+
+#: src/CronjobModule.php:374
+msgid "Job saved."
+msgstr "Aufgabe gespeichert."
+
+#: src/Services/JobFormHandler.php:158
+#, php-format
+msgid "Job title must be at most %d characters."
+msgstr "Die Aufgabenbezeichnung darf höchstens %d Zeichen lang sein."
+
+#: src/Services/JobFormHandler.php:141
+msgid "Job title must not be empty."
+msgstr "Die Aufgabenbezeichnung darf nicht leer sein."
+
+#: resources/views/admin.phtml:135
+msgid "Last Run"
+msgstr "Letzter Lauf"
+
+#: resources/views/admin.phtml:347
+#, php-format
+msgid "Last activity (UTC): %s"
+msgstr "Letzte Aktivität (UTC): %s"
+
+#: src/Services/NotifyService.php:112
+msgid "Last output"
+msgstr "Letzte Ausgabe"
+
+#: src/Services/CommandCatalogService.php:90
+msgid "List all trees."
+msgstr "Alle Stammbäume auflisten."
+
+#: src/Services/CommandCatalogService.php:91
+msgid "List all users (includes e-mail addresses)."
+msgstr "Alle Benutzer auflisten (inklusive E-Mailadressen)."
+
+#: src/Services/PseudoEvents/PseudoEventService.php:96
+msgid "Logouts (log type auth, message prefix \"Logout: \")"
+msgstr "Abmeldungen (Protokolltyp „auth“, Nachrichtenpräfix „Logout: “)"
+
+#: resources/views/job-form.phtml:94
+msgid "Name (slug)"
+msgstr "Name (Slug)"
+
+#: resources/views/admin.phtml:116 resources/views/job-form.phtml:76
+msgid "New Job"
+msgstr "Neuer Job"
+
+#: resources/views/job-form.phtml:69
+#, php-format
+msgid "New Job (copy of %s)"
+msgstr "Neue Aufgabe (Kopie von %s)"
+
+#: resources/views/admin.phtml:134
+msgid "Next Run (UTC)"
+msgstr "Nächster Lauf (UTC)"
+
+#: resources/views/job-form.phtml:148
+msgid "Next runs (UTC):"
+msgstr "Nächste Durchläufe (UTC):"
+
+#: resources/views/admin.phtml:425
+msgid ""
+"No PHP CLI binary could be determined - the watch daemon cannot start and "
+"the install commands above are incomplete. Set a manual path below."
+msgstr ""
+"Es konnte keine PHP-CLI-Binärdatei ermittelt werden – der Watch-Daemon kann "
+"nicht gestartet werden und die oben genannten Installationsbefehle sind "
+"unvollständig. Geben Sie unten einen manuellen Pfad an."
+
+#: resources/views/admin.phtml:121
+msgid ""
+"No jobs yet. Create the first one (e.g. the linkenhancer link-index update)."
+msgstr ""
+"Es gibt noch keine Aufträge. Erstellen Sie den ersten (z. B. die "
+"Aktualisierung des Link-Index von LinkEnhancer)."
+
+#: resources/views/job-history.phtml:60
+msgid "No runs recorded yet."
+msgstr "Bisher wurden noch keine Runs verzeichnet."
+
+#: resources/views/job-form.phtml:237
+#, php-format
+msgid ""
+"Note on sensitive output: %1$s writes the complete tree as %2$s into data/ "
+"(full personal data!), %3$s lists all user e-mail addresses, %4$s lists all "
+"site settings. This output is stored in the run history (admin-only)."
+msgstr ""
+"Hinweis zu sensiblen Ausgaben: %1$s schreibt den vollständigen Baum als %2$s "
+"in den Ordner „data/“ (alle persönlichen Daten!), %3$s listet alle E-Mail-"
+"Adressen der Benutzer auf, %4$s listet alle Website-Einstellungen auf. Diese "
+"Ausgabe wird im Ausführungsverlauf gespeichert (nur für Administratoren)."
+
+#: resources/views/admin.phtml:137
+msgid "Notify"
+msgstr "Benachrichtigen"
+
+#: resources/views/job-form.phtml:124
+msgid "Notify administrators on failure"
+msgstr "Administratoren bei Fehlern benachrichtigen"
+
+#: resources/views/job-form.phtml:125
+msgid ""
+"On failure, message the site’s administrator accounts (e-mail and/or "
+"internal message, per each admin’s own contact preference)."
+msgstr ""
+"Im Falle eines Fehlers benachrichtigen Sie die Administratoren der Website "
+"(per E-Mail und/oder interner Nachricht, je nach den Kontaktpräferenzen des "
+"jeweiligen Administrators)."
+
+#: src/Services/EventCatalogService.php:105
+msgid ""
+"One-time job execution. After the run, the run-once trigger is removed. If "
+"no other triggers remain, the job is disabled."
+msgstr ""
+
+#: resources/views/admin.phtml:282
+msgid ""
+"Open the form prefilled with a copy of this job (new -copy slug, starts "
+"disabled)"
+msgstr ""
+"Öffnen Sie das Formular, das bereits mit einer Kopie dieser Aufgabe "
+"vorbelegt ist (neue Kopie, zunächst deaktiviert)"
+
+#: resources/views/admin.phtml:386
+msgid "Option A: classic cron (every minute)"
+msgstr "Option A: klassischer Cron (jede Minute)"
+
+#: resources/views/admin.phtml:391
+msgid "Option B: systemd timer"
+msgstr "Option B: systemd-Timer"
+
+#: resources/views/admin.phtml:377
+msgid "Option: Windows Task Scheduler (every minute)"
+msgstr "Option: Windows-Aufgabenplaner (jede Minute)"
+
+#: resources/views/job-history.phtml:71
+msgid "Output"
+msgstr "Ausgabe"
+
+#: resources/views/admin.phtml:407
 msgid "PHP CLI binary"
 msgstr "PHP-CLI-Binärdatei"
 
+#: src/CronjobModule.php:661
+#, php-format
+msgid "PHP binary set to %s."
+msgstr "PHP-Binärdatei auf %s gesetzt."
+
+#: src/CronjobModule.php:660
+msgid "PHP binary: automatic detection enabled."
+msgstr "PHP-Binärdatei: Automatische Erkennung aktiviert."
+
+#: resources/views/admin.phtml:350
+#, php-format
+msgid "PID: %d"
+msgstr "PID: %d"
+
+#: resources/views/admin.phtml:598
+msgid "Parameters"
+msgstr "Parameter"
+
+#: resources/views/admin.phtml:554
+msgid "Payload"
+msgstr "Nutzlast"
+
+#: resources/views/job-form.phtml:227
+#, php-format
+msgid "Plain options/values only, no shell metacharacters, max %1$s tokens."
+msgstr ""
+"Nur einfache Optionen/Werte, keine Shell-Metazeichen, maximal %1$s Tokens."
+
+#. I18N: command description for pseudo-events.php (command catalog in the cronjob admin)
+#: cron-jobs.php:70
+msgid ""
+"Poll the webtrees log table (failed logins, logins, logouts, errors, record "
+"edits, searches) and queue one event per new matching log entry for the tick."
+msgstr ""
+"Rufe die Protokolltabelle von webtrees ab (fehlgeschlagene Anmeldungen, "
+"Anmeldungen, Abmeldungen, Fehler, Datensatzänderungen, Suchvorgänge) und "
+"stelle für jeden neuen passenden Protokolleintrag ein Ereignis in die "
+"Warteschlange für den Tick."
+
+#: resources/views/admin.phtml:471
+msgid "Pseudo-Events (log-table polling)"
+msgstr "Pseudo-Ereignisse (Abfrage der Protokolltabelle)"
+
+#: src/Services/CommandCatalogService.php:92
+msgid ""
+"Read or write site settings (a job may only use the read-only --list "
+"argument)."
+msgstr ""
+"Site-Einstellungen lesen oder schreiben (ein Job darf nur das "
+"schreibgeschützte Argument --list verwenden)."
+
+#: src/Services/CommandCatalogService.php:81
+msgid "Read-only: list all site settings."
+msgstr "Nur-Lese-Zugriff: Alle Website-Einstellungen auflisten."
+
+#: src/Services/PseudoEvents/PseudoEventService.php:99
+msgid "Record deletions (log type edit, message prefix \"Delete: \")"
+msgstr ""
+"Löschen von Datensätzen (Protokolltyp „Bearbeiten“, Meldungspräfix „Löschen: "
+"“)"
+
+#: src/Services/PseudoEvents/PseudoEventService.php:98
+msgid "Record updates (log type edit, message prefix \"Update: \")"
+msgstr ""
+"Datensatzaktualisierungen (Protokolltyp „Bearbeiten“, Meldungspräfix "
+"„Aktualisierung:“ )"
+
+#: resources/views/admin.phtml:530
+msgid "Regenerate token"
+msgstr "Token neu generieren"
+
+#: resources/views/admin.phtml:287
+msgid ""
+"Reset this job to the module defaults? Your changes (title, schedule, "
+"command, arguments, enabled state) will be lost; the notification setting is "
+"kept."
+msgstr ""
+"Sollen die Standardeinstellungen des Moduls für diesen Job wiederhergestellt "
+"werden? Ihre Änderungen (Titel, Zeitplan, Befehl, Argumente, "
+"Aktivierungsstatus) gehen dabei verloren; die Benachrichtigungseinstellung "
+"bleibt erhalten."
+
+#: resources/views/admin.phtml:291
+msgid "Restore the settings currently offered by the module manifest"
+msgstr ""
+"Die derzeit im Modul-Manifest angebotenen Einstellungen wiederherstellen"
+
+#: resources/views/admin.phtml:481
+msgid "Route events (request-triggered)"
+msgstr "Route-Ereignisse (anfragegesteuert)"
+
+#: src/CronjobModule.php:528
+msgid "Route events disabled."
+msgstr "Route-Ereignisse deaktiviert."
+
+#: src/CronjobModule.php:528
+msgid "Route events enabled."
+msgstr "Route-Ereignisse aktiviert."
+
+#: resources/views/job-history.phtml:36 src/CronjobModule.php:437
+msgid "Run History"
+msgstr "Ausführungshistorie"
+
+#: resources/views/admin.phtml:276
+msgid "Run at the next tick (within 60 seconds)"
+msgstr ""
+"Bei der nächsten Tick-Aktualisierung ausführen (innerhalb von 60 Sekunden)"
+
+#: resources/views/admin.phtml:277
+msgid "Run now"
+msgstr "Jetzt ausführen"
+
+#: resources/views/admin.phtml:338
+msgid ""
+"Runs the tick from a resident process instead of an OS cron / systemd timer "
+"- for hosts without cron. A watchdog restarts it automatically if it dies."
+msgstr ""
+"Führt den Tick über einen residenten Prozess statt über einen Cron- oder "
+"systemd-Timer des Betriebssystems aus – für Hosts ohne Cron. Ein Watchdog "
+"startet ihn automatisch neu, falls er abstürzt."
+
+#: src/CronjobModule.php:129
+msgid ""
+"Schedule and monitor maintenance jobs: cron expressions, run history and "
+"manual trigger."
+msgstr ""
+"Wartungsaufträge planen und überwachen: Cron-Ausdrücke, Ausführungshistorie "
+"und manuelle Auslösung."
+
+#: src/Services/PseudoEvents/PseudoEventService.php:100
+msgid "Searches (log type search - one log row per searched tree)"
+msgstr ""
+"Suchvorgänge (Suche nach Protokolltyp – eine Protokollzeile pro gesuchtem "
+"Baum)"
+
+#: resources/views/admin.phtml:162
+#, php-format
+msgid ""
+"Seeded automatically from the %s manifest (cron-jobs.php / getCronJobs()). "
+"The \"Reset\" button restores the module defaults."
+msgstr ""
+"Wird automatisch aus dem %s-Manifest geladen (cron-jobs.php / "
+"getCronJobs()). Über die Schaltfläche „Zurücksetzen“ werden die "
+"Standardeinstellungen des Moduls wiederhergestellt."
+
+#: resources/views/admin.phtml:361
+msgid "Start watch"
+msgstr "Watch-Daemon starten"
+
+#: resources/views/job-history.phtml:65 src/Services/NotifyService.php:106
+msgid "Started (UTC)"
+msgstr "Beginn (UTC)"
+
+#: resources/views/admin.phtml:356
+msgid "Stop watch"
+msgstr "Watch-Daemon stoppen"
+
+#: src/Services/PseudoEvents/PseudoEventService.php:95
+msgid "Successful logins (log type auth, message prefix \"Login: \")"
+msgstr ""
+"Erfolgreiche Anmeldungen (Protokolltyp „auth“, Meldungspräfix „Login: “)"
+
+#: resources/views/job-form.phtml:190
+msgid ""
+"Suggested: module-announced events, built-in pseudo-events (cronjob:…) and "
+"route events (_route:…). Plain slugs for your own events work too. The full "
+"list is in the event catalog on the admin page."
+msgstr ""
+"Empfohlen: vom Modul angekündigte Ereignisse, integrierte Pseudo-Ereignisse "
+"(cronjob:…) und Route-Ereignisse (_route:…). Auch einfache Slugs für eigene "
+"Ereignisse funktionieren. Die vollständige Liste finden Sie im "
+"Ereigniskatalog auf der Admin-Seite."
+
+#: resources/views/admin.phtml:409
 msgid ""
 "The CLI interpreter the module uses for its PHP scripts (watch daemon spawn "
 "and the trigger install commands above). Leave the field empty for automatic "
@@ -541,18 +706,33 @@ msgstr ""
 "die oben genannten Befehle „daemon spawn“ und „trigger install“). Lassen Sie "
 "das Feld leer, damit die Erkennung automatisch erfolgt."
 
-msgid "Currently used:"
-msgstr "Derzeit verwendet:"
+#: resources/views/admin.phtml:276
+msgid ""
+"The job is disabled - the queued run happens at the next tick after it is "
+"(re-)enabled"
+msgstr ""
+"Die Aufgabe ist deaktiviert – die Ausführung aus der Warteschlange erfolgt "
+"beim nächsten Tick, nachdem er (wieder) aktiviert wurde."
 
-msgid "(none found)"
-msgstr "(keine gefunden)"
+#: resources/views/job-form.phtml:189
+msgid ""
+"The job runs once for each queued event with one of these names (webhook, "
+"module push, built-in pseudo-event poller, or a route trigger)."
+msgstr ""
+"Der Job wird einmal für jedes Ereignis in der Warteschlange ausgeführt, das "
+"einen der folgenden Namen trägt (Webhook, Modul-Push, integrierter Pseudo-"
+"Ereignis-Poller oder Routen-Trigger)."
 
-msgid "manual path"
-msgstr "manueller Pfad"
+#: resources/views/job-form.phtml:132
+msgid ""
+"The job runs when any of its triggers fires: on one or more cron schedules "
+"(UTC) and/or on one or more named events. At least one trigger is required."
+msgstr ""
+"Der Job wird ausgeführt, wenn einer seiner Auslöser aktiv wird: bei einem "
+"oder mehreren Cron-Zeitplänen (UTC) und/oder bei einem oder mehreren "
+"benannten Ereignissen. Es ist mindestens ein Auslöser erforderlich."
 
-msgid "auto-detected"
-msgstr "automatisch erkannt"
-
+#: resources/views/admin.phtml:420
 #, php-format
 msgid ""
 "The manual path %s is not a usable PHP CLI binary (missing, not executable "
@@ -562,40 +742,301 @@ msgstr ""
 "(fehlt, ist nicht ausführbar oder handelt sich um eine FPM-Version) – "
 "stattdessen wird die automatische Erkennung verwendet."
 
+#: resources/views/admin.phtml:370
 msgid ""
-"No PHP CLI binary could be determined - the watch daemon cannot start and "
-"the install commands above are incomplete. Set a manual path below."
+"The module itself does not start. One OS trigger (a per-minute timer) or the "
+"built-in watch daemon must call the tick once per minute. Pick the option "
+"for your OS below - the paths are already filled in for this installation."
 msgstr ""
-"Es konnte keine PHP-CLI-Binärdatei ermittelt werden – der Watch-Daemon kann "
-"nicht gestartet werden und die oben genannten Installationsbefehle sind "
-"unvollständig. Geben Sie unten einen manuellen Pfad an."
+"Das Modul selbst startet nicht. Ein Betriebssystem-Trigger (ein "
+"Minutentimer) oder der integrierte Watch-Daemon muss den „Tick“ einmal pro "
+"Minute aufrufen. Wählen Sie unten die Option für Ihr Betriebssystem aus – "
+"die Pfade sind für diese Installation bereits voreingestellt."
 
+#: src/CronjobModule.php:652
+#, php-format
+msgid "The path may only contain letters, digits, spaces and the characters %s"
+msgstr ""
+"Der Pfad darf nur Buchstaben, Ziffern, Leerzeichen und die Zeichen %s "
+"enthalten."
+
+#: resources/views/admin.phtml:63
+msgid ""
+"The site is offline (data/offline.txt) - the tick is skipped and no jobs run "
+"until it is removed again (e.g. during a webtrees update)."
+msgstr ""
+"Die Website ist offline (data/offline.txt) – der Eintrag wird übersprungen, "
+"und es werden keine Jobs ausgeführt, bis er wieder entfernt wird (z. B. bei "
+"einer Webtrees-Aktualisierung)."
+
+#: resources/views/admin.phtml:183
+msgid ""
+"The source module is currently disabled. This job will be skipped on the "
+"next tick."
+msgstr ""
+
+#: resources/views/admin.phtml:176
+msgid ""
+"The source module was removed. This job was auto-disabled and will not run."
+msgstr ""
+
+#: resources/views/admin.phtml:79
+#, php-format
+msgid ""
+"The tick does not appear to have run yet, so this module does not yet have "
+"any functionality. Please refer to the information in the “%s” section."
+msgstr ""
+"Der Tick scheint noch nicht gelaufen zu sein, so dass dieses Modul noch "
+"keine Funktion hat. Bitte die Informationen im Abschnitt „%s“ "
+"berücksichtigen."
+
+#: src/CronjobModule.php:622
+msgid ""
+"The watch daemon could not be started (proc_open is disabled or it is "
+"already running)."
+msgstr ""
+"Der Watch-Daemon konnte nicht gestartet werden (proc_open ist deaktiviert "
+"oder der Daemon läuft bereits)."
+
+#: src/CronjobModule.php:613
+msgid ""
+"The watch daemon needs proc_open(), which is disabled on this server. Use an "
+"OS cron or systemd timer instead."
+msgstr ""
+"Der Watch-Daemon benötigt „proc_open()“, was auf diesem Server deaktiviert "
+"ist. Verwenden Sie stattdessen einen Cron-Job des Betriebssystems oder einen "
+"systemd-Timer."
+
+#: resources/views/admin.phtml:204
+msgid ""
+"This event no longer exists (core update, mapping change or removed built-in "
+"detector) - the job can never fire on it. Edit the job and pick a current "
+"event."
+msgstr ""
+"Dieses Ereignis existiert nicht mehr (Kern-Update, Änderung der Zuordnung "
+"oder Entfernung des integrierten Detektors) – der Job kann daher niemals "
+"darauf ausgelöst werden. Bearbeiten Sie den Job und wählen Sie ein aktuelles "
+"Ereignis aus."
+
+#: resources/views/admin.phtml:194
+msgid ""
+"This job has no usable trigger (pathological legacy row) - edit and save it "
+"to set one."
+msgstr ""
+"Dieser Job verfügt über keinen verwendbaren Trigger (pathologische "
+"Altdatenzeile) – bearbeiten und speichern Sie ihn, um einen festzulegen."
+
+#: src/CronjobModule.php:553
+msgid ""
+"This job is not (any longer) offered by a module - reset is not possible."
+msgstr ""
+"Diese Aufgabe wird (nicht mehr) von einem Modul angeboten – ein Zurücksetzen "
+"ist nicht möglich."
+
+#: resources/views/job-form.phtml:101
+msgid "This job is offered by a module, so its name is fixed."
+msgstr ""
+"Diese Stelle wird im Rahmen eines Moduls angeboten, daher ist ihr Name "
+"festgelegt."
+
+#: resources/views/admin.phtml:84
+#, php-format
+msgid "Time elapsed since the last tick execution: %s s"
+msgstr "Zeit vergangen seit der letzten Tick-Ausführung: %s s"
+
+#: resources/views/job-form.phtml:136
+msgid "Time triggers (cron schedule)"
+msgstr "Zeitgesteuerte Auslöser (Cron-Zeitplan)"
+
+#: resources/views/admin.phtml:138
+msgid "Timeout"
+msgstr "Zeitüberschreitung"
+
+#: resources/views/job-form.phtml:231
+#, php-format
+msgid "Timeout (seconds, %1$s - %2$s)"
+msgstr "Zeitlimit (Sekunden, %1$s – %2$s)"
+
+#: resources/views/admin.phtml:474
+msgid ""
+"To activate, enable the \"cronjob:pseudo-events\" job in the table above. It "
+"runs in the tick child process - isolated from any web request and bounded "
+"by its timeout."
+msgstr ""
+"Zur Aktivierung müssen Sie den Job „cronjob:pseudo-events“ in der obigen "
+"Tabelle aktivieren. Er wird im „tick“-Unterprozess ausgeführt – isoliert von "
+"jeglichen Webanfragen und an dessen Zeitlimit gebunden."
+
+#: resources/views/admin.phtml:521
+msgid "Token"
+msgstr "Token"
+
+#: resources/views/job-history.phtml:66
+msgid "Trigger"
+msgstr "Auslöser"
+
+#: resources/views/admin.phtml:368
+msgid "Trigger Installation"
+msgstr "Trigger-Installation"
+
+#: resources/views/admin.phtml:133 resources/views/job-form.phtml:130
+msgid "Triggers"
+msgstr "Auslöser"
+
+#: resources/views/job-form.phtml:112
+msgid "Update link index"
+msgstr "Link-Index aktualisieren"
+
+#: resources/views/admin.phtml:331
+msgid "Use one of the following install options, not both."
+msgstr ""
+"Verwenden Sie eine der folgenden Installationsoptionen, jedoch nicht beide."
+
+#: resources/views/job-form.phtml:103
+msgid "Used as identifier, not shown to users."
+msgstr "Wird als Kennung verwendet und den Benutzern nicht angezeigt."
+
+#: resources/views/admin.phtml:336
+msgid "Watch daemon (no OS cron needed)"
+msgstr "Watch-Daemon (kein OS-Cron erforderlich)"
+
+#: src/CronjobModule.php:620
+msgid "Watch daemon started."
+msgstr "Der Watch-Daemon wurde gestartet."
+
+#: src/CronjobModule.php:634
+msgid ""
+"Watch daemon stopped - it exits within about a minute and will not restart."
+msgstr ""
+"Der Watch-Daemon wurde angehalten – er wird nach etwa einer Minute beendet "
+"und startet nicht erneut."
+
+#: src/CronjobModule.php:732
+msgid "Webhook token regenerated - update any external sender."
+msgstr ""
+"Webhook-Token neu generiert – bitte aktualisieren Sie alle externen Absender."
+
+#: resources/views/admin.phtml:415
+msgid "auto-detected"
+msgstr "automatisch erkannt"
+
+#: src/Services/NotifyService.php:82
+#, php-format
+msgid "cronjob: job \"%1$s\" failed (%2$s)"
+msgstr "Cronjob: Der Job „%1$s“ ist fehlgeschlagen (%2$s)"
+
+#: src/Services/CronExpressionService.php:155
+#: src/Services/CronExpressionService.php:156
+#: src/Services/CronExpressionService.php:190
+#, php-format
+msgid "daily at %1$s"
+msgstr "täglich um %1$s"
+
+#: resources/views/admin.phtml:432
 msgid "e.g. /usr/bin/php8.3 - empty = automatic detection"
 msgstr "z. B. /usr/bin/php8.3 – leer = automatische Erkennung"
 
-msgid ""
-"A watch daemon that is already running keeps using its current binary until "
-"it is restarted."
+#: resources/views/admin.phtml:200 resources/views/job-history.phtml:48
+msgid "event"
+msgstr "Ereignis"
+
+#: src/Services/CronExpressionService.php:186
+#, php-format
+msgid "every hour at minute %1$d"
+msgstr "jede Stunde zur Minute %1$d"
+
+#: src/Services/CronExpressionService.php:152
+#: src/Services/CronExpressionService.php:153
+#: src/Services/CronExpressionService.php:174
+#: src/Services/CronExpressionService.php:180
+#, php-format
+msgid "every minute"
+msgid_plural "every %1$d minutes"
+msgstr[0] "jede Minute"
+msgstr[1] "alle %1$d Minuten"
+
+#: src/Services/CronExpressionService.php:154
+#: src/Services/CronExpressionService.php:186
+msgid "hourly"
+msgstr "stündlich"
+
+#. I18N: parameter description for --sleep=N (command catalog in the cronjob admin)
+#: cron-jobs.php:90
+msgid "keeps the process alive for N seconds (timeout testing)"
+msgstr "hält den Prozess N Sekunden lang am Laufen (Timeout-Test)"
+
+#: resources/views/admin.phtml:415
+msgid "manual path"
+msgstr "manueller Pfad"
+
+#: resources/views/admin.phtml:184
+#, fuzzy
+msgid "module disabled"
+msgstr "Aufgabe deaktiviert."
+
+#: resources/views/admin.phtml:177
+msgid "module removed"
 msgstr ""
-"Ein bereits laufender Watch-Daemon verwendet so lange seine aktuelle "
-"Binärdatei, bis er neu gestartet wird."
 
-msgid "Debug logging"
-msgstr "Debug-Protokollierung"
+#: resources/views/admin.phtml:195
+msgid "no trigger"
+msgstr "kein Auslöser"
 
-msgid ""
-"Enables verbose debug and trace log output to the PHP error log. Useful when "
-"diagnosing module issues."
-msgstr ""
-"Aktiviert die Ausgabe ausführlicher Debug- und Trace-Protokolle im PHP-"
-"Fehlerprotokoll. Nützlich bei der Fehlerbehebung in Modulen."
+#: resources/views/admin.phtml:263
+#, php-format
+msgid "notify on failure: %s"
+msgstr "Bei Fehler benachrichtigen: %s"
 
-msgid "Enable debug logging"
-msgstr "Debug-Protokollierung aktivieren"
+#: resources/views/admin.phtml:253 resources/views/admin.phtml:263
+#: resources/views/admin.phtml:487
+msgid "off"
+msgstr "aus"
 
-msgid "Pseudo-Events (log-table polling)"
-msgstr "Pseudo-Ereignisse (Abfrage der Protokolltabelle)"
+#: resources/views/admin.phtml:253 resources/views/admin.phtml:263
+#: resources/views/admin.phtml:487
+msgid "on"
+msgstr "an"
 
+#: src/Services/CronExpressionService.php:194
+#, php-format
+msgid "on %1$s at %2$s"
+msgstr "am %1$s um %2$s"
+
+#: src/Services/CronExpressionService.php:158
+#: src/Services/CronExpressionService.php:198
+#, php-format
+msgid "on day %1$d of each month at %2$s"
+msgstr "am %1$d. Tag jedes Monats um %2$s"
+
+#: resources/views/job-history.phtml:53
+msgid "or"
+msgstr "oder"
+
+#: resources/views/admin.phtml:616 resources/views/job-form.phtml:284
+msgid "required"
+msgstr "erforderlich"
+
+#: resources/views/admin.phtml:342
+msgid "running"
+msgstr "laufend"
+
+#: resources/views/admin.phtml:269
+msgid "s"
+msgstr "s"
+
+#: resources/views/admin.phtml:344
+msgid "stopped"
+msgstr "angehalten"
+
+#: resources/views/admin.phtml:241
+msgid "triggered by"
+msgstr "ausgelöst durch"
+
+#: resources/views/admin.phtml:205
+msgid "unknown event"
+msgstr "unbekanntes Ereignis"
+
+#: resources/views/admin.phtml:473
 msgid ""
 "webtrees has no event bus, so core actions are observed by polling. The "
 "module reads new log-table entries (failed logins, logins, logouts, errors, "
@@ -612,236 +1053,14 @@ msgstr ""
 "Durchlauf wird lediglich eine Baseline erfasst, es wird kein Ereignis "
 "ausgelöst."
 
-msgid ""
-"To activate, enable the \"cronjob:pseudo-events\" job in the table above. It "
-"runs in the tick child process - isolated from any web request and bounded "
-"by its timeout."
-msgstr ""
-"Zur Aktivierung müssen Sie den Job „cronjob:pseudo-events“ in der obigen "
-"Tabelle aktivieren. Er wird im „tick“-Unterprozess ausgeführt – isoliert von "
-"jeglichen Webanfragen und an dessen Zeitlimit gebunden."
+#: src/Services/CronExpressionService.php:157
+msgid "weekly on Sunday at 00:00"
+msgstr "wöchentlich sonntags um 00:00 Uhr"
 
-msgid "Route events (request-triggered)"
-msgstr "Route-Ereignisse (anfragegesteuert)"
-
-msgid ""
-"Detects mutations directly from their HTTP route (e.g. a note edit) and "
-"queues a matching event immediately - in addition to the polling pseudo-"
-"events above. Only curated routes fire, only while this is enabled AND a "
-"matching event job is listening."
-msgstr ""
-"Erkennt Mutationen direkt anhand ihrer HTTP-Route (z. B. eine "
-"Notizbearbeitung) und stellt ein passendes Ereignis sofort in die "
-"Warteschlange – zusätzlich zu den oben genannten Pseudo-Ereignissen durch "
-"Abfrage. Es werden nur kuratierte Routen ausgelöst, und zwar nur, solange "
-"diese Funktion aktiviert ist UND ein passender Ereignis-Job auf Ereignisse "
-"wartet."
-
-msgid "Disable route events"
-msgstr "Route-Ereignisse deaktivieren"
-
-msgid "Enable route events"
-msgstr "Route-Ereignisse aktivieren"
-
-msgid "Event webhook (external trigger)"
-msgstr "Ereignis-Webhook (externer Auslöser)"
-
-msgid ""
-"External systems can queue an event by GETting the endpoint below. Each "
-"queued event runs its matching event-triggered job(s) at the next tick. The "
-"token is required (send it in the X-Cronjob-Token header) and the endpoint "
-"is rate-limited."
-msgstr ""
-"Externe Systeme können ein Ereignis in die Warteschlange stellen, indem sie "
-"den unten angegebenen Endpunkt per GET-Anfrage aufrufen. Jedes in die "
-"Warteschlange gestellte Ereignis führt die zugehörigen ereignisgesteuerten "
-"Jobs beim nächsten Tick aus. Das Token ist erforderlich (senden Sie es im "
-"Header „X-Cronjob-Token“) und der Endpunkt unterliegt einer Ratenbegrenzung."
-
-msgid "Endpoint"
-msgstr "Endpunkt"
-
-msgid ""
-"GET with query params event=<name> and data=<json> (optional); send the "
-"token in the X-Cronjob-Token header."
-msgstr ""
-"GET mit den Abfrageparametern „event=<name>“ und „data=<json>“ (optional); "
-"sende das Token im Header „X-Cronjob-Token“."
-
-msgid "Token"
-msgstr "Token"
-
-msgid "Regenerate token"
-msgstr "Token neu generieren"
-
-msgid "Event catalog"
-msgstr "Ereignis-Katalog"
-
-msgid ""
-"All known event names: announced by modules, built-in pseudo-events "
-"(cronjob:…), route events (_route:…) and names currently listened for by an "
-"enabled job. Synced by the tick; use these names in the “Event name” field "
-"of an event job."
-msgstr ""
-"Alle bekannten Ereignisnamen: von Modulen gemeldete Ereignisse, integrierte "
-"Pseudo-Ereignisse (cronjob:…), Route-Ereignisse (_route:…) sowie Namen, auf "
-"die ein aktivierter Job derzeit wartet. Die Synchronisierung erfolgt über "
-"den Tick; verwenden Sie diese Namen im Feld „Ereignisname“ eines Ereignis-"
-"Jobs."
-
-msgid "Payload"
-msgstr "Nutzlast"
-
-msgid "Commands"
-msgstr "Befehle"
-
-msgid "Command catalog"
-msgstr "Befehlskatalog"
-
-msgid ""
-"Every command a job may run: the allowlisted core commands, commands "
-"announced by modules (with their available parameters) and module CLI "
-"scripts. A module that announces commands curates its own list, so its "
-"internal scripts (e.g. cronjob tick/watch/wrap) are not offered. Use these "
-"in the “Command” field of a job."
-msgstr ""
-"Alle Befehle, die ein Job ausführen kann: die auf der Whitelist stehenden "
-"Kernbefehle, von Modulen angekündigte Befehle (mit ihren verfügbaren "
-"Parametern) und CLI-Skripte der Module. Ein Modul, das Befehle bereitstellt, "
-"verwaltet seine eigene Liste, sodass seine internen Skripte (z. B. cronjob "
-"tick/watch/wrap) nicht angeboten werden. Verwenden Sie diese im Feld "
-"„Befehl“ eines Jobs."
-
-msgid "Command"
-msgstr "Befehl"
-
-msgid "Parameters"
-msgstr "Parameter"
-
-msgid "required"
-msgstr "erforderlich"
-
-#, php-format
-msgid "New Job (copy of %s)"
-msgstr "Neue Aufgabe (Kopie von %s)"
-
-msgid "Edit Job"
-msgstr "Aufgabe bearbeiten"
-
-msgid "Name (slug)"
-msgstr "Name (Slug)"
-
-msgid "This job is offered by a module, so its name is fixed."
-msgstr ""
-"Diese Stelle wird im Rahmen eines Moduls angeboten, daher ist ihr Name "
-"festgelegt."
-
-msgid "Used as identifier, not shown to users."
-msgstr "Wird als Kennung verwendet und den Benutzern nicht angezeigt."
-
-msgid "Update link index"
-msgstr "Link-Index aktualisieren"
-
-msgid "Notify administrators on failure"
-msgstr "Administratoren bei Fehlern benachrichtigen"
-
-msgid ""
-"On failure, message the site’s administrator accounts (e-mail and/or "
-"internal message, per each admin’s own contact preference)."
-msgstr ""
-"Im Falle eines Fehlers benachrichtigen Sie die Administratoren der Website "
-"(per E-Mail und/oder interner Nachricht, je nach den Kontaktpräferenzen des "
-"jeweiligen Administrators)."
-
-msgid ""
-"The job runs when any of its triggers fires: on one or more cron schedules "
-"(UTC) and/or on one or more named events. At least one trigger is required."
-msgstr ""
-"Der Job wird ausgeführt, wenn einer seiner Auslöser aktiv wird: bei einem "
-"oder mehreren Cron-Zeitplänen (UTC) und/oder bei einem oder mehreren "
-"benannten Ereignissen. Es ist mindestens ein Auslöser erforderlich."
-
-msgid "Time triggers (cron schedule)"
-msgstr "Zeitgesteuerte Auslöser (Cron-Zeitplan)"
-
-msgid "Next runs (UTC):"
-msgstr "Nächste Durchläufe (UTC):"
-
-msgid "Invalid cron expression (5 fields, UTC)."
-msgstr "Ungültiger Cron-Ausdruck (5 Felder, UTC)."
-
-msgid "Add cron trigger"
-msgstr "Cron-Auslöser hinzufügen"
-
-msgid "Event triggers"
-msgstr "Ereignisauslöser"
-
-msgid ""
-"The job runs once for each queued event with one of these names (webhook, "
-"module push, built-in pseudo-event poller, or a route trigger)."
-msgstr ""
-"Der Job wird einmal für jedes Ereignis in der Warteschlange ausgeführt, das "
-"einen der folgenden Namen trägt (Webhook, Modul-Push, integrierter Pseudo-"
-"Ereignis-Poller oder Routen-Trigger)."
-
-msgid ""
-"Suggested: module-announced events, built-in pseudo-events (cronjob:…) and "
-"route events (_route:…). Plain slugs for your own events work too. The full "
-"list is in the event catalog on the admin page."
-msgstr ""
-"Empfohlen: vom Modul angekündigte Ereignisse, integrierte Pseudo-Ereignisse "
-"(cronjob:…) und Route-Ereignisse (_route:…). Auch einfache Slugs für eigene "
-"Ereignisse funktionieren. Die vollständige Liste finden Sie im "
-"Ereigniskatalog auf der Admin-Seite."
-
-msgid "Add event trigger"
-msgstr "Ereignisauslöser hinzufügen"
-
-#, php-format
-msgid "A %1s path or an allowlisted core command (%2$s)."
-msgstr ""
-"Ein %1s-Pfad oder ein in der Whitelist aufgeführter Core-Befehl (%2$s)."
-
-msgid "Arguments (optional)"
-msgstr "Argumente (optional)"
-
-#, php-format
-msgid "Plain options/values only, no shell metacharacters, max %1$s tokens."
-msgstr ""
-"Nur einfache Optionen/Werte, keine Shell-Metazeichen, maximal %1$s Tokens."
-
-#, php-format
-msgid "Timeout (seconds, %1$s - %2$s)"
-msgstr "Zeitlimit (Sekunden, %1$s – %2$s)"
-
-#, php-format
-msgid ""
-"Note on sensitive output: %1$s writes the complete tree as %2$s into data/ "
-"(full personal data!), %3$s lists all user e-mail addresses, %4$s lists all "
-"site settings. This output is stored in the run history (admin-only)."
-msgstr ""
-"Hinweis zu sensiblen Ausgaben: %1$s schreibt den vollständigen Baum als %2$s "
-"in den Ordner „data/“ (alle persönlichen Daten!), %3$s listet alle E-Mail-"
-"Adressen der Benutzer auf, %4$s listet alle Website-Einstellungen auf. Diese "
-"Ausgabe wird im Ausführungsverlauf gespeichert (nur für Administratoren)."
-
-msgid "Available parameters"
-msgstr "Verfügbare Parameter"
-
-msgid "or"
-msgstr "oder"
-
-msgid "No runs recorded yet."
-msgstr "Bisher wurden noch keine Runs verzeichnet."
-
-msgid "Trigger"
-msgstr "Auslöser"
-
-msgid "Exit"
-msgstr "Beenden"
-
-msgid "Output"
-msgstr "Ausgabe"
+#: src/Services/CronExpressionService.php:159
+#: src/Services/CronExpressionService.php:160
+msgid "yearly on January 1 at 00:00"
+msgstr "jährlich am 1. Januar um 00:00 Uhr"
 
 #~ msgid "Save Job"
 #~ msgstr "Stelle speichern"
