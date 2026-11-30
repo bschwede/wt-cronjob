@@ -47,8 +47,10 @@ dist
 util
 tests
 composer.json
+composer.lock
 latest-version.txt
 vendor/autoload.php
+vendor/phpstan
 resources/img
 resources/lang/*.po*
 resources/lang/*.mo
@@ -57,6 +59,8 @@ resources/views/*.phtml.~*
 requirements.txt
 .venv
 .env
+phpstan.neon
+phpstan-baseline.neon
 EOT
 
 cd "$SRCDIR" || exit 1
