@@ -127,7 +127,7 @@ if ($copy_of !== null) {
     </fieldset>
 
     <fieldset class="border rounded p-3 mb-3">
-        <legend><?= I18N::translate('Triggers') ?></legend>
+        <legend><?= I18N::plural('Trigger', 'Triggers', 99) ?></legend>
         <div class="form-text">
             <?= I18N::translate('The job runs when any of its triggers fires: on one or more cron schedules (UTC) and/or on one or more named events. At least one trigger is required.') ?>
         </div>

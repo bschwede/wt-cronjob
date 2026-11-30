@@ -130,7 +130,7 @@ $admin_url = route(ClassName::get(ClassName::MODULE), ['module' => $module->name
         <thead>
             <tr>
                 <th><?= I18N::translate('Job') ?></th>
-                <th><?= I18N::translate('Triggers') ?></th>
+                <th><?= I18N::plural('Trigger', 'Triggers', 99) ?></th>
                 <th><?= I18N::translate('Next Run (UTC)') ?></th>
                 <th><?= I18N::translate('Last Run') ?></th>
                 <th><?= MoreI18N::xlate('Enabled') ?></th>
