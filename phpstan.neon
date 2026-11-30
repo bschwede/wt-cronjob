@@ -1,12 +1,15 @@
+includes:
+    - phpstan-baseline.neon
+
 parameters:
     level: 6
     paths:
         - src/
     bootstrapFiles:
-        - ../../../vendor/autoload.php
-        - autoload.php
+        - ../../vendor/autoload.php
+        - phpstan-bootstrap.php
     scanDirectories:
-        - ../../../app/
-    ignoreErrors:
-        - '#Call to method .* on mixed#'
-        - '#Parameter .* of method .* expects .*, mixed given#'
+        - ../../app/
+    treatPhpDocTypesAsCertain: false
+    parallel:
+        maximumNumberOfProcesses: 0

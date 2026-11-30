@@ -61,6 +61,7 @@ requirements.txt
 .env
 phpstan.neon
 phpstan-baseline.neon
+phpstan-bootstrap.php
 EOT
 
 cd "$SRCDIR" || exit 1
