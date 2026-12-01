@@ -10,6 +10,7 @@ on:
       - 'util/generate-cron-jobs-doc.php'
       - 'util/extract-po-json.php'
       - 'resources/lang/de.po'
+  workflow_dispatch:
 
 jobs:
   sync:
