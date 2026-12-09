@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: modules_v 4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 18:09+0100\n"
-"PO-Revision-Date: 2026-11-05 10:27+0000\n"
+"PO-Revision-Date: 2026-12-09 04:42+0000\n"
 "Last-Translator: bschwede <bschwede@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/wt-modules/"
 "cronjob/de/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: src/Services/CronExpressionService.php:256
 #, php-format
@@ -494,6 +494,9 @@ msgid ""
 "One-time job execution. After the run, the run-once trigger is removed. If "
 "no other triggers remain, the job is disabled."
 msgstr ""
+"Einmalige Ausführung des Jobs. Nach der Ausführung wird der „Einmal-Trigger“ "
+"entfernt. Sind keine weiteren Trigger mehr vorhanden, wird der Job "
+"deaktiviert."
 
 #: resources/views/admin.phtml:282
 msgid ""
@@ -774,11 +777,15 @@ msgid ""
 "The source module is currently disabled. This job will be skipped on the "
 "next tick."
 msgstr ""
+"Das Quellmodul ist derzeit deaktiviert. Dieser Auftrag wird beim nächsten "
+"Tick übersprungen."
 
 #: resources/views/admin.phtml:176
 msgid ""
 "The source module was removed. This job was auto-disabled and will not run."
 msgstr ""
+"Das Quellmodul wurde entfernt. Dieser Job wurde automatisch deaktiviert und "
+"wird nicht ausgeführt."
 
 #: resources/views/admin.phtml:79
 #, php-format
@@ -970,13 +977,12 @@ msgid "manual path"
 msgstr "manueller Pfad"
 
 #: resources/views/admin.phtml:184
-#, fuzzy
 msgid "module disabled"
-msgstr "Aufgabe deaktiviert."
+msgstr "Modul deaktiviert"
 
 #: resources/views/admin.phtml:177
 msgid "module removed"
-msgstr ""
+msgstr "Modul entfernt"
 
 #: resources/views/admin.phtml:195
 msgid "no trigger"
