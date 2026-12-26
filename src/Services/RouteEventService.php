@@ -41,6 +41,7 @@ use Throwable;
 
 use function array_key_exists;
 use function array_values;
+use function gettype;
 use function implode;
 use function is_bool;
 use function is_float;
@@ -325,7 +326,7 @@ final class RouteEventService {
     private static function routeHandler(object $route): string {
         return Functions::wtIsAtLeast2_3()
             ? (string) ($route->controller ?? '')
-            : (string) ($route->handler ?? '');
+            : (string) (gettype($route->handler ?? '') === 'object' ? $route->handler::class : $route->handler);
     }
 
     /**
