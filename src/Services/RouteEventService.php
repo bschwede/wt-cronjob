@@ -234,7 +234,7 @@ final class RouteEventService {
         try {
             /** @var RouterContainer $router */
             $router = Registry::container()->get(RouterContainer::class);
-            $collection = $router->getCollection();
+            $collection = $router->getMap();
             // CLI: same issue – collection exists but has no routes loaded.
             if ($collection->getRoutes() === []) {
                 throw new \RuntimeException('Router collection in container is empty (CLI context)');
@@ -262,7 +262,7 @@ final class RouteEventService {
             $routes[] = [
                 'path'    => (string) $route->path,
                 'allows'  => array_values((array) ($route->allows ?? [])),
-                'handler' => (string) ($route->handler ?? ''),
+                'handler' => (string) (gettype($route->handler ?? '') === 'object' ? $route->handler::class : $route->handler),
             ];
         }
 

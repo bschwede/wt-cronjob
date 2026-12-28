@@ -167,10 +167,12 @@ class CronjobModule extends AbstractModule
 
         $response = $handler->handle($request);
 
-        try {
-            RouteEventService::maybeFire($request, $response);
-        } catch (Throwable $exception) {
-            ModuleLog::for(self::LOG_ID)->error($exception->getMessage(), 'RouteEvent');
+        if (RouteEventService::isEnabled()) {
+            try {
+                RouteEventService::maybeFire($request, $response);
+            } catch (Throwable $exception) {
+                ModuleLog::for(self::LOG_ID)->error($exception->getMessage(), 'RouteEvent');
+            }
         }
 
         return $response;
